@@ -1,0 +1,51 @@
+﻿@using System.Web.Mvc
+@model MvcCalculator.Models.CalculatorModel
+
+@{
+    ViewBag.Title = "Калькулятор";
+}
+
+<h2>Калькулятор</h2>
+
+@using (Html.BeginForm("Index", "Calculator", FormMethod.Post))
+{
+    <div>
+        @Html.LabelFor(m => m.Operand1)
+        @Html.TextBoxFor(m => m.Operand1)
+    </div>
+
+    <br />
+
+    <div>
+        @Html.LabelFor(m => m.Operand2)
+        @Html.TextBoxFor(m => m.Operand2)
+    </div>
+
+    <br />
+
+    <div>
+        @Html.LabelFor(m => m.Operation)
+        @Html.DropDownListFor(
+            m => m.Operation,
+            (IEnumerable<SelectListItem>)ViewBag.OperationList,
+            "Выберите операцию"
+        )
+    </div>
+
+    <br />
+
+    <div>
+        <input type="submit" value="Вычислить" />
+    </div>
+
+    <br />
+
+    <div>
+        @Html.LabelFor(m => m.Result)
+        @Html.TextBoxFor(m => m.Result, new { @readonly = "readonly" })
+    </div>
+
+    <br />
+
+    @Html.ValidationSummary()
+}
