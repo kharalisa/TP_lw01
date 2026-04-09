@@ -7,6 +7,10 @@
 
 <h2>Калькулятор</h2>
 
+@* ============================================================
+    ЧАСТЬ 1 ПУНКТ 4: Использование Html.BeginForm
+    ============================================================ *@
+
 @using (Html.BeginForm("Index", "Calculator", FormMethod.Post))
 {
     <div>
@@ -23,6 +27,9 @@
 
     <br />
 
+    @* ========================================================
+        ЧАСТЬ 1 ПУНКТ 4: Выбор операции - Вариант Б (DropDownList)
+        ======================================================== *@
     <div>
         @Html.LabelFor(m => m.Operation)
         @Html.DropDownListFor(
@@ -33,9 +40,10 @@
     </div>
 
     <br />
-
+    //ЧАСТЬ 2 ПУНКТ 4, добавили кнопки name
     <div>
-        <input type="submit" value="Вычислить" />
+        <input type="submit" name="buttonAction" value="Вычислить" />
+        <input type="submit" name="buttonAction" value="Очистить" />
     </div>
 
     <br />
@@ -44,7 +52,18 @@
         @Html.LabelFor(m => m.Result)
         @Html.TextBoxFor(m => m.Result, new { @readonly = "readonly" })
     </div>
-
+    // ЧАСТЬ 2 ПУНКТ 2
+    if (Model.Result != 0)
+    {
+        if (Model.Result == ViewBag.ExpectedValue)
+        {
+            <p style="color:green">Поздравляем! Результат совпал с ожидаемым (@ViewBag.ExpectedValue).</p>
+        }
+        else
+        {
+            <p style="color:orange">Результат (@Model.Result) не совпал с ожидаемым (@ViewBag.ExpectedValue).</p>
+        }
+    }
     <br />
 
     @Html.ValidationSummary()
